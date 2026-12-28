@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'">
+  <title>FigureSmith | Figure composer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1><span class="brand" aria-hidden="true"><i></i><i></i><i></i></span>FigureSmith</h1>
+    <input id="name" aria-label="Figure filename" value="Figure 1" maxlength="80">
+    <button id="import" class="outline" data-icon="add" title="Import images" aria-label="Import images"><span>Import images</span></button>
+    <button id="export" class="primary" data-icon="save">Export PNG</button>
+    <input id="files" hidden multiple type="file" accept="image/png,image/jpeg,image/webp">
+  </header>
+  <main>
+    <aside id="panels">
+      <h2 data-icon="layers">Panels <small id="count"></small><button id="clear">Clear all</button></h2>
+      <div id="list"></div>
+      <div class="actions">
+        <button id="up" data-icon="up" title="Move up"></button>
+        <button id="down" data-icon="down" title="Move down"></button>
+        <button id="replace" data-icon="replace" title="Replace selected image">Replace</button>
+        <button id="remove" data-icon="trash" title="Remove selected panel"></button>
+      </div>
+      <button class="drop" id="add" data-icon="plus">Add images</button>
+      <button id="demo" data-icon="reset">Load sample figure</button>
+    </aside>
+    <section id="workspace" aria-label="Figure preview">
+      <div class="tools">
+        <button id="undo" title="Undo" data-icon="undo"></button>
+        <button id="redo" title="Redo" data-icon="redo"></button>
+        <span id="sample">Synthetic sample</span>
+        <button id="out" title="Zoom out" data-icon="minus"></button>
+        <output id="zoom"></output>
+        <button id="in" title="Zoom in" data-icon="plus"></button>
+        <button id="fitView" title="Fit to view" data-icon="fit"></button>
+      </div>
+      <div id="stage">
+        <div id="paper"><canvas id="canvas" aria-label="Composed figure"></canvas><div id="targets"></div></div>
+        <button id="empty" class="outline" data-icon="add" hidden>Import images</button>
+      </div>
+      <footer><span id="dimension"></span><span id="pixels"></span></footer>
+    </section>
+    <nav aria-label="Editor tools"><button data-icon="layers" id="panelTab">Panels</button><button id="settingsTab" data-icon="grid">Settings</button></nav>
+    <aside id="settings">
+      <section>
+        <h2 data-icon="grid">Layout</h2>
+        <div class="row">Columns <div id="columns" class="segments" role="group" aria-label="Columns">
+          <button>1</button><button>2</button><button>3</button><button>4</button>
+        </div></div>
+        <label>Figure width <span class="unit"><input id="width" type="number" min="80" max="250"> mm</span></label>
+        <label>Panel ratio <select id="ratio"><option value="1.5">3 : 2</option><option value="1.3333333333333333">4 : 3</option><option value="1">1 : 1</option><option value="1.7777777777777777">16 : 9</option><option value="0.75">3 : 4</option></select></label>
+        <label>Gap <input id="gap" type="range" min="0" max="10" step=".5"><output for="gap"></output></label>
+        <label>Margin <input id="margin" type="range" min="0" max="12" step=".5"><output for="margin"></output></label>
+        <label>Image fit <select id="fit"><option value="contain">Fit inside</option><option value="cover">Fill &amp; crop</option></select></label>
+      </section>
+      <section>
+        <h2 data-icon="type">Panel labels</h2>
+        <label>Sequence <select id="style"><option value="ABC">A, B, C</option><option value="abc">a, b, c</option><option value="(a)">(a), (b), (c)</option><option value="123">1, 2, 3</option><option value="none">None</option></select></label>
+        <label>Position <select id="position"><option value="left">Top left</option><option value="right">Top right</option></select></label>
+        <label>Font size <span class="unit"><input id="size" type="number" min="6" max="18"> pt</span></label>
+      </section>
+      <section>
+        <h2 data-icon="save">Output</h2>
+        <label>Resolution <select id="dpi"><option value="150">150 dpi</option><option value="300">300 dpi</option><option value="600">600 dpi</option><option value="900">900 dpi</option></select></label>
+        <p id="warning" role="status"></p>
+      </section>
+    </aside>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
